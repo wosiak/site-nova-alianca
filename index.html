@@ -72,8 +72,8 @@ li{margin-bottom:6px}
 .steps b::before{content:counter(s) ". ";color:var(--red)}
 .steps span{font-size:15px;color:var(--muted)}
 @media(max-width:900px){.steps{grid-template-columns:minmax(0,1fr)}.steps li+li{padding-left:0;border-left:0;border-top:1px solid var(--line)}}
-ol.q{padding-left:22px;max-width:75ch}
-ol.q li{margin-bottom:10px}
+ol.q,ul.q{padding-left:22px;max-width:75ch}
+ol.q li,ul.q li{margin-bottom:10px}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:18px;margin-top:16px}
 .fact b{display:block;font:800 clamp(26px,3vw,34px) Montserrat,sans-serif;white-space:nowrap;color:var(--red)}
 h2{color:var(--red)}
@@ -132,11 +132,11 @@ footer{font-size:13px;color:var(--muted)}
 <section class="band">
   <div class="wrap">
     <h2>O que já testamos</h2>
-    <p>Rodamos robôs de teste em sites de imobiliárias da cidade e no Chaves na Mão, só lendo anúncios públicos. Depois testamos a busca do proprietário com endereços que você conhece.</p>
+    <p>Rodamos robôs de teste em sites de imobiliárias da cidade e no Chaves na Mão, só lendo anúncios públicos. Depois mapeamos as 32 imobiliárias e os portais que você listou, e testamos a busca do proprietário com endereços que você conhece.</p>
     <div class="facts">
-      <div class="fact"><b>4 fontes</b><span>funcionando sem erro nos testes</span></div>
-      <div class="fact"><b>~1.000</b><span>imóveis para alugar nos sites mapeados</span></div>
-      <div class="fact"><b>70–90%</b><span>dos anúncios trazem rua e número, o que permite buscar o dono</span></div>
+      <div class="fact"><b>~25</b><span>sites de imobiliárias da cidade que o radar consegue ler, mais 2 portais</span></div>
+      <div class="fact"><b>~1.700</b><span>anúncios de aluguel nessas fontes, contando repetidos</span></div>
+      <div class="fact"><b>~60%</b><span>dos anúncios das imobiliárias trazem rua e número, o que permite buscar o dono</span></div>
       <div class="fact"><b>5 de 6</b><span>endereços testados chegaram ao proprietário ou à família dele</span></div>
     </div>
     <div class="grid2">
@@ -149,7 +149,12 @@ footer{font-size:13px;color:var(--muted)}
         <p>Prédio com vários donos que moram em outro lugar: aparecem só os inquilinos. Também pode vir número antigo, e um dono que mudou há poucas semanas ainda não aparece. Por isso o fluxo abaixo tem etapas e filtros.</p>
       </div>
     </div>
-    <p class="note">Facebook Marketplace ainda está em avaliação: exige login e muda com frequência, então não entra no primeiro teste.</p>
+    <h3 style="margin-top:28px">As fontes</h3>
+    <div class="grid3">
+      <div class="alt pick"><div class="who">Entram no piloto</div><p style="margin:0">Chaves na Mão, imoveisemguarapuava e os sites de cerca de 25 imobiliárias: Gralha Azul, Evidência, Imperium, Gaspar, J. Losso, Zuconelli, Escalada, Rede Real, Colossi, ECTA, Gilson Araldi, Latitus, Lacavi, Dom, Moraggio, Solo, W. Favero, Portale, Nothare, FAAX e outras. Os anúncios repetidos entre elas são juntados antes de buscar o dono, e a carteira da própria Nova Aliança fica de fora.</p></div>
+      <div class="alt"><div class="who">Depois, se fizer falta</div><p style="margin:0">Zupo, Dal Posso, RW, Habitare, Immob e Base Real. Os sites delas são mais difíceis de ler ou mostram pouco do endereço.</p></div>
+      <div class="alt"><div class="who">Ficam de fora</div><p style="margin:0">Zap, VivaReal e OLX bloqueiam a leitura automática e proíbem nos termos. O Facebook Marketplace exige login e a Meta bane contas. O vagou.la copia sites de imobiliárias, incluindo o de vocês. EMJ só vende; Consoli e Jataí não têm site.</p></div>
+    </div>
   </div>
 </section>
 
@@ -217,10 +222,21 @@ Abrir no painel →</div>
   </div>
 </section>
 
+<section class="band soft">
+  <div class="wrap">
+    <h2>Também para angariar</h2>
+    <p>A mesma busca do proprietário serve para trazer imóveis novos para a carteira, não só para achar imóvel para um cliente.</p>
+    <div class="grid2">
+      <div class="alt"><h3>Lista "Para angariar"</h3><p style="margin:0">Anúncio de proprietário direto, sem imobiliária, entra numa lista própria com o dono e o telefone, e uma mensagem pronta oferecendo a administração. Esses anúncios vêm principalmente dos particulares do Chaves na Mão, porque OLX e Facebook, onde há mais, estão bloqueados. Então essa lista começa menor que a de aluguel.</p></div>
+      <div class="alt"><h3>Endereço digitado pelo corretor</h3><p style="margin:0">Viu uma placa de "Aluga-se" na rua ou recebeu uma indicação? O corretor digita o endereço no celular e o sistema busca o dono e o telefone. Entra no mesmo teto de gasto do mês.</p></div>
+    </div>
+  </div>
+</section>
+
 <section class="band">
   <div class="wrap">
-    <h2>Quatro escolhas para você fazer</h2>
-    <p>Em cada uma marcamos a nossa sugestão para o começo. Dá para mudar depois.</p>
+    <h2>As quatro escolhas: seguimos com as sugestões</h2>
+    <p>Combinamos seguir com a opção marcada em cada uma. Dá para mudar depois, se a prática pedir.</p>
     <div id="choices"></div>
   </div>
 </section>
@@ -230,7 +246,7 @@ Abrir no painel →</div>
     <h2>Por etapas: primeiro achar o imóvel, depois juntar o atendimento</h2>
     <p>Começamos pela parte que mais dói hoje, que é achar o imóvel e o dono. A tela única de atendimento vem em seguida, quando o radar já estiver provando valor. Com o atendimento dentro do sistema, abrem-se automações que tiram trabalho repetido da equipe; escolhemos juntos quais valem a pena.</p>
     <div class="stages">
-      <div class="stage"><div class="when">Agora: piloto em Guarapuava</div><ul><li>Radar nos sites e portais</li><li>Cadastro das procuras</li><li>Combinação automática</li><li>Busca do proprietário em etapas, com filtro de número antigo</li><li>Alertas no painel e WhatsApp</li><li>Botão "Chamar no WhatsApp" com mensagem pronta</li></ul></div>
+      <div class="stage"><div class="when">Agora: piloto em Guarapuava</div><ul><li>Radar nos sites e portais</li><li>Cadastro das procuras</li><li>Combinação automática</li><li>Busca do proprietário em etapas, com filtro de número antigo</li><li>Alertas no painel e WhatsApp</li><li>Botão "Chamar no WhatsApp" com mensagem pronta</li><li>Lista "Para angariar" e busca do dono por endereço digitado</li></ul></div>
       <div class="stage"><div class="when">Depois: atendimento em uma tela</div><ul><li>WhatsApp e Messenger dentro do sistema</li><li>Envio automático de opções ao cliente</li><li>Substitui o ChatGuru</li></ul></div>
       <div class="stage"><div class="when">Com o atendimento dentro: mais automações</div><ul><li>IA lê a conversa e preenche o que o cliente procura</li><li>Lembrete de visita e retorno depois da visita</li><li>Reativar clientes que pararam de responder</li><li>Avisar clientes antigos quando surge um imóvel que combina</li><li>Relatório para o proprietário: quantos interessados e visitas</li><li>Aviso de contrato perto de vencer, para renovar</li><li>Ligação para confirmar o proprietário, integrando com a 3C Plus (futuro)</li></ul></div>
     </div>
@@ -239,21 +255,19 @@ Abrir no painel →</div>
 
 <section class="band">
   <div class="wrap">
-    <h2>Perguntas para fecharmos o fluxo</h2>
-    <ol class="q">
-      <li>Além de você e do Kauê, mais alguém atende ou vai receber alertas?</li>
-      <li>Quantos clientes procurando imóvel vocês têm por mês, mais ou menos?</li>
-      <li>Hoje, quais sites e portais vocês mais olham? Algum que não pode faltar?</li>
-      <li>Se o sistema funcionar, o Eemovel ainda seria usado para outra coisa (venda, avaliação)?</li>
-      <li>O Consult Center é usado só para achar o proprietário, ou também para analisar inquilino e fiador?</li>
-      <li>Tudo bem os alertas chegarem num WhatsApp separado do número da imobiliária?</li>
-      <li>Quem pode ver o telefone do proprietário: todos os corretores ou só você?</li>
-      <li>O que faria você dizer, depois de um mês, que o piloto valeu a pena?</li>
-    </ol>
+    <h2>O que você respondeu</h2>
+    <ul class="q">
+      <li><b>Quem usa:</b> você e o Kauê. Só vocês dois veem o telefone do proprietário.</li>
+      <li><b>Volume:</b> uns 5 a 10 interessados por dia, com picos de 60 num imóvel bom. Por isso o cadastro da procura precisa levar uns 30 segundos.</li>
+      <li><b>Eemovel:</b> deixa de ser usado quando o sistema estiver rodando.</li>
+      <li><b>Consult Center:</b> continua com vocês, para score e Serasa dos clientes. Fica fora do sistema.</li>
+      <li><b>Alertas:</b> num WhatsApp separado do número da imobiliária.</li>
+      <li><b>O que conta:</b> mais angariações e mais locações, com o corretor gastando o tempo dele em conversa, não em procura.</li>
+    </ul>
   </div>
 </section>
 
-<footer class="band soft"><div class="wrap">Preparado por Eduardo Wosiak para a Imóveis Nova Aliança · dezembro de 2026 · rascunho para validar o fluxo, sem valores.</div></footer>
+<footer class="band soft"><div class="wrap">Preparado por Eduardo Wosiak para a Imóveis Nova Aliança · dezembro de 2026 · fluxo validado; os valores vão na proposta.</div></footer>
 
 <script>
 {
